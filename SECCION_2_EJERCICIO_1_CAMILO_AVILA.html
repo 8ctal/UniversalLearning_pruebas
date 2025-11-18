@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - Tienda Universal Learning</title>
+    <link rel="stylesheet" href="SECCION_2_EJERCICIO_2_PASANTE.css">
+</head>
+<body>
+    <!-- Cabecera con logotipo y menú de navegación -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#" aria-label="Ir a inicio">
+                    <h1>Universal Learning</h1>
+                </a>
+            </div>
+            <nav class="nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Sección de imágenes del producto -->
+        <section class="product-images" aria-label="Imágenes del producto">
+            <div class="image-gallery">
+                <div class="main-image">
+                    <img 
+                        id="mainProductImage" 
+                        src="https://via.placeholder.com/600x600/4A90E2/FFFFFF?text=Producto+Principal" 
+                        alt="Imagen principal del producto Laptop Pro 15"
+                        tabindex="0"
+                    >
+                    <button class="zoom-btn" aria-label="Ampliar imagen" onclick="ampliarImagen()">
+                        🔍
+                    </button>
+                </div>
+                <div class="thumbnail-images" role="list" aria-label="Miniaturas de imágenes">
+                    <button 
+                        class="thumbnail active" 
+                        role="listitem"
+                        aria-label="Ver imagen 1"
+                        onclick="cambiarImagen('https://via.placeholder.com/600x600/4A90E2/FFFFFF?text=Imagen+1')"
+                    >
+                        <img src="https://via.placeholder.com/150x150/4A90E2/FFFFFF?text=1" alt="Vista 1 del producto">
+                    </button>
+                    <button 
+                        class="thumbnail" 
+                        role="listitem"
+                        aria-label="Ver imagen 2"
+                        onclick="cambiarImagen('https://via.placeholder.com/600x600/50C878/FFFFFF?text=Imagen+2')"
+                    >
+                        <img src="https://via.placeholder.com/150x150/50C878/FFFFFF?text=2" alt="Vista 2 del producto">
+                    </button>
+                    <button 
+                        class="thumbnail" 
+                        role="listitem"
+                        aria-label="Ver imagen 3"
+                        onclick="cambiarImagen('https://via.placeholder.com/600x600/FF6B6B/FFFFFF?text=Imagen+3')"
+                    >
+                        <img src="https://via.placeholder.com/150x150/FF6B6B/FFFFFF?text=3" alt="Vista 3 del producto">
+                    </button>
+                    <button 
+                        class="thumbnail" 
+                        role="listitem"
+                        aria-label="Ver imagen 4"
+                        onclick="cambiarImagen('https://via.placeholder.com/600x600/FFD93D/FFFFFF?text=Imagen+4')"
+                    >
+                        <img src="https://via.placeholder.com/150x150/FFD93D/FFFFFF?text=4" alt="Vista 4 del producto">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información del producto -->
+        <section class="product-info" aria-label="Información del producto">
+            <h2 class="product-title">Laptop Pro 15 - Edición Premium</h2>
+            <div class="product-rating" aria-label="Calificación: 4.5 de 5 estrellas">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-text">4.5 (128 reseñas)</span>
+            </div>
+            <p class="product-price">
+                <span class="price-current">$1,299.99</span>
+                <span class="price-original" aria-label="Precio original">$1,599.99</span>
+                <span class="discount-badge">-19%</span>
+            </p>
+
+            <!-- Descripción del producto -->
+            <div class="product-description">
+                <h3>Descripción</h3>
+                <p>
+                    La Laptop Pro 15 es el dispositivo perfecto para profesionales y estudiantes que buscan 
+                    rendimiento excepcional y diseño elegante. Con procesador de última generación, pantalla 
+                    de alta resolución y batería de larga duración.
+                </p>
+            </div>
+
+            <!-- Características principales -->
+            <div class="product-features">
+                <h3>Características principales</h3>
+                <ul class="features-list">
+                    <li>Procesador Intel Core i7 de 11ª generación</li>
+                    <li>16 GB de RAM DDR4</li>
+                    <li>SSD de 512 GB</li>
+                    <li>Pantalla Full HD de 15.6 pulgadas</li>
+                    <li>Batería de hasta 10 horas de duración</li>
+                    <li>Sistema operativo Windows 11 incluido</li>
+                    <li>Garantía de 2 años</li>
+                </ul>
+            </div>
+
+            <!-- Formulario para agregar al carrito -->
+            <form class="cart-form" id="cartForm" aria-label="Formulario para agregar producto al carrito">
+                <div class="form-group">
+                    <label for="cantidad">Cantidad:</label>
+                    <input 
+                        type="number" 
+                        id="cantidad" 
+                        name="cantidad" 
+                        min="1" 
+                        max="10" 
+                        value="1"
+                        required
+                        aria-required="true"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="color">Color:</label>
+                    <select id="color" name="color" required aria-required="true">
+                        <option value="">Seleccione un color</option>
+                        <option value="gris">Gris Espacial</option>
+                        <option value="plata">Plata Metálico</option>
+                        <option value="negro">Negro Mate</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="talla">Talla/Modelo:</label>
+                    <select id="talla" name="talla" required aria-required="true">
+                        <option value="">Seleccione un modelo</option>
+                        <option value="basico">Básico (15 pulgadas)</option>
+                        <option value="premium">Premium (15 pulgadas, más RAM)</option>
+                        <option value="ultra">Ultra (17 pulgadas)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-add-cart" aria-label="Agregar al carrito">
+                    Agregar al Carrito
+                </button>
+            </form>
+        </section>
+
+        <!-- Sección de reseñas de clientes -->
+        <section class="reviews-section" aria-label="Reseñas de clientes">
+            <h2>Reseñas de Clientes</h2>
+            <div class="reviews-container">
+                <article class="review" itemscope itemtype="http://schema.org/Review">
+                    <div class="review-header">
+                        <div class="review-author">
+                            <strong itemprop="author">Carlos Mendoza</strong>
+                            <div class="review-rating" itemprop="ratingValue" content="5">
+                                ★★★★★
+                            </div>
+                        </div>
+                        <time datetime="2024-11-10" itemprop="datePublished">10 de Noviembre, 2024</time>
+                    </div>
+                    <p class="review-text" itemprop="reviewBody">
+                        Excelente laptop, muy rápida y con una pantalla impresionante. La batería dura 
+                        todo el día trabajando. Totalmente recomendada.
+                    </p>
+                </article>
+
+                <article class="review" itemscope itemtype="http://schema.org/Review">
+                    <div class="review-header">
+                        <div class="review-author">
+                            <strong itemprop="author">Ana Rodríguez</strong>
+                            <div class="review-rating" itemprop="ratingValue" content="4">
+                                ★★★★☆
+                            </div>
+                        </div>
+                        <time datetime="2024-11-08" itemprop="datePublished">8 de Noviembre, 2024</time>
+                    </div>
+                    <p class="review-text" itemprop="reviewBody">
+                        Buena relación calidad-precio. El único detalle es que el teclado podría ser 
+                        un poco más cómodo, pero en general estoy muy satisfecha.
+                    </p>
+                </article>
+
+                <article class="review" itemscope itemtype="http://schema.org/Review">
+                    <div class="review-header">
+                        <div class="review-author">
+                            <strong itemprop="author">Luis Fernández</strong>
+                            <div class="review-rating" itemprop="ratingValue" content="5">
+                                ★★★★★
+                            </div>
+                        </div>
+                        <time datetime="2024-11-05" itemprop="datePublished">5 de Noviembre, 2024</time>
+                    </div>
+                    <p class="review-text" itemprop="reviewBody">
+                        Perfecta para desarrollo de software. El procesador maneja múltiples IDEs 
+                        sin problemas. Muy contento con la compra.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer" aria-label="Información de contacto y enlaces útiles">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <address>
+                    <p>📧 Email: contacto@universallearning.com</p>
+                    <p>📞 Teléfono: +1 (555) 123-4567</p>
+                    <p>📍 Dirección: 123 Calle Principal, Ciudad, País</p>
+                </address>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Útiles</h3>
+                <ul>
+                    <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
+                    <li><a href="#politica-privacidad">Política de Privacidad</a></li>
+                    <li><a href="#terminos-condiciones">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">Facebook</a>
+                    <a href="#" aria-label="Twitter">Twitter</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Universal Learning. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para imagen ampliada -->
+    <div id="imageModal" class="modal" role="dialog" aria-label="Imagen ampliada" aria-hidden="true">
+        <span class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</span>
+        <img class="modal-content" id="modalImage" alt="Imagen ampliada del producto">
+    </div>
+
+    <script>
+        // Funcionalidad para cambiar imagen principal
+        function cambiarImagen(src) {
+            document.getElementById('mainProductImage').src = src;
+            // Actualizar miniatura activa
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // Funcionalidad para ampliar imagen
+        function ampliarImagen() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const mainImg = document.getElementById('mainProductImage');
+            
+            modal.style.display = 'block';
+            modalImg.src = mainImg.src;
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        // Cerrar modal
+        function cerrarModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        // Cerrar modal al hacer clic fuera de la imagen
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+
+        // Manejo del formulario
+        document.getElementById('cartForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const cantidad = document.getElementById('cantidad').value;
+            const color = document.getElementById('color').value;
+            const talla = document.getElementById('talla').value;
+            
+            alert(`Producto agregado al carrito:\nCantidad: ${cantidad}\nColor: ${color}\nModelo: ${talla}`);
+        });
+    </script>
+</body>
+</html>
+

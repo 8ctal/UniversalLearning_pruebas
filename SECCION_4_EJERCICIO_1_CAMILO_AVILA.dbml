@@ -1,0 +1,73 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+// Base de datos para una tienda en línea de productos electrónicos
+
+Table categorias {
+  categoria_id integer [primary key, increment]
+  nombre varchar(100) [not null, unique, note: 'Nombre de la categoría']
+  descripcion text
+  fecha_creacion timestamp [default: `CURRENT_TIMESTAMP`]
+  activa boolean [default: true]
+}
+
+Table productos {
+  producto_id integer [primary key, increment]
+  categoria_id integer [not null, ref: > categorias.categoria_id]
+  nombre varchar(200) [not null, note: 'Nombre del producto']
+  descripcion text
+  precio decimal(10,2) [not null, note: 'Precio del producto']
+  stock integer [not null, default: 0]
+  sku varchar(50) [not null, unique, note: 'Código SKU único']
+  marca varchar(100)
+  fecha_creacion timestamp [default: `CURRENT_TIMESTAMP`]
+  fecha_actualizacion timestamp [default: `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`]
+  activo boolean [default: true]
+}
+
+Table clientes {
+  cliente_id integer [primary key, increment]
+  nombre varchar(100) [not null]
+  apellido varchar(100) [not null]
+  email varchar(255) [not null, unique]
+  telefono varchar(20)
+  direccion text
+  ciudad varchar(100)
+  codigo_postal varchar(20)
+  pais varchar(100) [default: 'México']
+  fecha_registro timestamp [default: `CURRENT_TIMESTAMP`]
+  activo boolean [default: true]
+}
+
+Table pedidos {
+  pedido_id integer [primary key, increment]
+  cliente_id integer [not null, ref: > clientes.cliente_id]
+  numero_pedido varchar(50) [not null, unique]
+  fecha_pedido timestamp [default: `CURRENT_TIMESTAMP`]
+  fecha_entrega_estimada date
+  fecha_entrega_real date
+  estado varchar [default: 'pendiente', note: 'pendiente, procesando, enviado, entregado, cancelado']
+  subtotal decimal(10,2) [not null]
+  impuesto decimal(10,2) [default: 0.00]
+  descuento decimal(10,2) [default: 0.00]
+  total decimal(10,2) [not null]
+  metodo_pago varchar [not null, note: 'tarjeta, paypal, transferencia, efectivo']
+  direccion_entrega text [not null]
+  notas text
+}
+
+Table detalles_pedido {
+  detalle_id integer [primary key, increment]
+  pedido_id integer [not null, ref: > pedidos.pedido_id]
+  producto_id integer [not null, ref: > productos.producto_id]
+  cantidad integer [not null, note: 'Cantidad de productos']
+  precio_unitario decimal(10,2) [not null]
+  descuento decimal(10,2) [default: 0.00]
+  subtotal decimal(10,2) [not null]
+}
+
+// Relaciones adicionales documentadas
+Ref: productos.categoria_id > categorias.categoria_id // many-to-one: muchos productos pertenecen a una categoría
+Ref: pedidos.cliente_id > clientes.cliente_id // many-to-one: un cliente puede tener muchos pedidos
+Ref: detalles_pedido.pedido_id > pedidos.pedido_id // many-to-one: un pedido puede tener muchos detalles
+Ref: detalles_pedido.producto_id > productos.producto_id // many-to-one: un producto puede estar en muchos pedidos
+

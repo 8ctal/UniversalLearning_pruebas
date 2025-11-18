@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro Universal Learning</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #4A90E2;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4A90E2;
+        }
+
+        input.invalid {
+            border: 2px solid red;
+        }
+
+        input.valid {
+            border: 2px solid #50C878;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .success {
+            color: #50C878;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #357ABD;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .required {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de Registro</h1>
+        <form id="registroForm" novalidate>
+            <!-- Nombre -->
+            <div class="form-group">
+                <label for="nombre">
+                    Nombre <span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="nombre" 
+                    name="nombre" 
+                    required
+                    aria-required="true"
+                    aria-describedby="nombre-error"
+                >
+                <span id="nombre-error" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">
+                    Email <span class="required">*</span>
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    aria-required="true"
+                    aria-describedby="email-error"
+                >
+                <span id="email-error" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form-group">
+                <label for="password">
+                    Contraseña <span class="required">*</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required
+                    aria-required="true"
+                    aria-describedby="password-error"
+                >
+                <span id="password-error" class="error" role="alert" aria-live="polite"></span>
+                <small style="color: #666; display: block; margin-top: 5px;">
+                    Mínimo 8 caracteres, al menos una mayúscula, una minúscula y un número
+                </small>
+            </div>
+
+            <!-- Confirmación de Contraseña -->
+            <div class="form-group">
+                <label for="confirmPassword">
+                    Confirmar Contraseña <span class="required">*</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    required
+                    aria-required="true"
+                    aria-describedby="confirmPassword-error"
+                >
+                <span id="confirmPassword-error" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Fecha de Nacimiento -->
+            <div class="form-group">
+                <label for="fechaNacimiento">
+                    Fecha de Nacimiento <span class="required">*</span>
+                </label>
+                <input 
+                    type="date" 
+                    id="fechaNacimiento" 
+                    name="fechaNacimiento" 
+                    required
+                    aria-required="true"
+                    aria-describedby="fechaNacimiento-error"
+                >
+                <span id="fechaNacimiento-error" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                <label for="telefono">
+                    Número de Teléfono
+                </label>
+                <input 
+                    type="tel" 
+                    id="telefono" 
+                    name="telefono"
+                    aria-describedby="telefono-error"
+                >
+                <span id="telefono-error" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <button type="submit">Registrarse</button>
+        </form>
+    </div>
+
+    <script src="SECCION_3_EJERCICIO_1_PASANTE.js"></script>
+</body>
+</html>
+
